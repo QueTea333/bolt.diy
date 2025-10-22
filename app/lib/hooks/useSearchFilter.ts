@@ -15,7 +15,7 @@ export function useSearchFilter({
 }: UseSearchFilterOptions) {
   const [searchQuery, setSearchQuery] = useState('');
 
-  const debouncedSetSearch = useCallback(debounce(setSearchQuery, debounceMs), []);
+  const debouncedSetSearch = useCallback(debounce(setSearchQuery, debounceMs), [debounceMs]);
 
   const handleSearchChange = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {

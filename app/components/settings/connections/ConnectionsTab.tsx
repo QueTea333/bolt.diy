@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { toast } from 'react-toastify';
 import Cookies from 'js-cookie';
 import { logStore } from '~/lib/stores/logs';
@@ -15,14 +15,7 @@ export default function ConnectionsTab() {
   const [isConnected, setIsConnected] = useState(false);
   const [isVerifying, setIsVerifying] = useState(false);
 
-  useEffect(() => {
-    // Check if credentials exist and verify them
-    if (githubUsername && githubToken) {
-      verifyGitHubCredentials();
-    }
-  }, []);
-
-  const verifyGitHubCredentials = async () => {
+  const verifyGitHubCredentials = useCallback(async () => {
     setIsVerifying(true);
 
     try {
@@ -52,7 +45,14 @@ export default function ConnectionsTab() {
     } finally {
       setIsVerifying(false);
     }
-  };
+  }, [githubToken, githubUsername]);
+
+  useEffect(() => {
+    // Check if credentials exist and verify them
+    if (githubUsername && githubToken) {
+      verifyGitHubCredentials();
+    }
+  }, [githubUsername, githubToken, verifyGitHubCredentials]);
 
   const handleSaveConnection = async () => {
     if (!githubUsername || !githubToken) {

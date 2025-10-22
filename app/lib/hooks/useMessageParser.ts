@@ -64,7 +64,7 @@ export function useMessageParser() {
         }));
       }
     }
-  }, []);
+  }, [messageParser]);
 
   return { parsedMessages, parseMessages };
 }
